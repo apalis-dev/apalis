@@ -622,3 +622,150 @@ where
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use std::collections::{HashMap, HashSet};
+    use std::pin::pin;
+
+    use apalis_core::{
+        backend::TaskSink,
+        task::{
+            builder::TaskBuilder,
+            metadata::{Metadata, MetadataStore},
+            task_fn::task_fn,
+        },
+        worker::{builder::WorkerBuilder, event::Event},
+    };
+    use apalis_file_storage::JsonStorage;
+    use futures_util::StreamExt;
+    use petgraph::graph::NodeIndex;
+    use serde_json::Value;
+
+    use crate::{
+        GraphFlow, WorkflowSink,
+        graph::{
+            GraphFlowContext,
+            context::{
+                DAG_FLOW_CURRENT_POSITION_KEY, DAG_FLOW_IS_INITIAL_KEY, DAG_FLOW_NODE_TASK_IDS_KEY,
+            },
+            response::GraphNodeResponse,
+        },
+    };
+
+    /// Valid metadata for a task that is already at `middle` in `start -> middle -> end`.
+    fn mid_workflow_metadata() -> MetadataStore {
+        let context = GraphFlowContext {
+            prev_node: Some(NodeIndex::new(0)),
+            current_node: NodeIndex::new(1),
+            completed_nodes: HashSet::from([NodeIndex::new(0)]),
+            node_task_ids: HashMap::new(),
+            current_position: 1,
+            is_initial: false,
+            root_task_id: None,
+        };
+        let mut store = MetadataStore::new();
+        context.inject(&mut store).unwrap();
+        store
+    }
+
+    /// Runs one task through `start -> middle -> end`. With no metadata the task is
+    /// pushed as a new workflow, otherwise it is pushed to `middle`. Returns how many
+    /// nodes completed and the first error, stopping at that error or at `Complete`.
+    async fn run(metadata: Option<MetadataStore>) -> (usize, Option<String>) {
+        let graph = GraphFlow::new("malformed-context");
+        let start = graph.add_node("start", task_fn(|n: u32| async move { n as usize }));
+        let middle = graph
+            .add_node("middle", task_fn(|n: usize| async move { n + 1 }))
+            .depends_on(&start);
+        let _end = graph
+            .add_node("end", task_fn(|n: usize| async move { n }))
+            .depends_on(&middle);
+
+        let mut backend: JsonStorage<Value> = JsonStorage::new_temp().unwrap();
+        match metadata {
+            None => backend.push_start(5u32).await.unwrap(),
+            Some(store) => {
+                let task = TaskBuilder::new(Value::from(5))
+                    .with_metadata(store)
+                    .build();
+                backend.push_task(task).await.unwrap()
+            }
+        }
+
+        let worker = WorkerBuilder::new("malformed-context")
+            .backend(backend)
+            .build(graph);
+        let mut events = pin!(worker.stream());
+        let mut completed = 0;
+        while let Some(event) = events.next().await {
+            match event.unwrap() {
+                Event::Success(res) => {
+                    completed += 1;
+                    let res = res.downcast::<GraphNodeResponse>().unwrap();
+                    if matches!(*res, GraphNodeResponse::Complete { .. }) {
+                        return (completed, None);
+                    }
+                }
+                Event::Error(e) => return (completed, Some(e.to_string())),
+                _ => {}
+            }
+        }
+        unreachable!("worker stream ended before the workflow finished")
+    }
+
+    /// The task must fail with `expected` before any node runs.
+    async fn assert_reported(store: MetadataStore, expected: &str) {
+        let (completed, error) = run(Some(store)).await;
+        assert_eq!(completed, 0, "no node should run");
+        let error = error.expect("expected an error");
+        assert!(
+            error.contains(expected),
+            "expected {expected:?}, got {error:?}"
+        );
+    }
+
+    #[tokio::test]
+    async fn task_without_metadata_starts_as_entry() {
+        assert_eq!(run(None).await, (3, None));
+    }
+
+    #[tokio::test]
+    async fn valid_metadata_continues_at_its_node() {
+        assert_eq!(run(Some(mid_workflow_metadata())).await, (2, None));
+    }
+
+    #[tokio::test]
+    async fn missing_current_position_is_reported() {
+        let mut store = mid_workflow_metadata();
+        store.remove(DAG_FLOW_CURRENT_POSITION_KEY).unwrap();
+        assert_reported(
+            store,
+            &format!("missing key {DAG_FLOW_CURRENT_POSITION_KEY}"),
+        )
+        .await;
+    }
+
+    #[tokio::test]
+    async fn malformed_current_position_is_reported() {
+        let mut store = mid_workflow_metadata();
+        store
+            .replace(DAG_FLOW_CURRENT_POSITION_KEY, "not-a-number")
+            .unwrap();
+        assert_reported(store, "could not parse node index").await;
+    }
+
+    #[tokio::test]
+    async fn malformed_node_task_ids_is_reported() {
+        let mut store = mid_workflow_metadata();
+        store.replace(DAG_FLOW_NODE_TASK_IDS_KEY, "0").unwrap();
+        assert_reported(store, "could not parse task id").await;
+    }
+
+    #[tokio::test]
+    async fn malformed_is_initial_is_reported() {
+        let mut store = mid_workflow_metadata();
+        store.replace(DAG_FLOW_IS_INITIAL_KEY, "trueish").unwrap();
+        assert_reported(store, &format!("could not parse {DAG_FLOW_IS_INITIAL_KEY}")).await;
+    }
+}
