@@ -212,7 +212,7 @@ dependencies = [
  "document-features",
  "futures",
  "futures-util",
- "metrics 0.24.6",
+ "metrics",
  "opentelemetry",
  "opentelemetry_sdk",
  "pin-project",
@@ -1566,16 +1566,6 @@ checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
 
 [[package]]
 name = "metrics"
-version = "0.24.6"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "89550ee9f79e88fef3119de263694973a8adb26c21d75322164fb8c493039fe2"
-dependencies = [
- "portable-atomic",
- "rapidhash",
-]
-
-[[package]]
-name = "metrics"
 version = "0.25.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "eb1b882a87a42420c952fbb7173ff4fa5d380b51eb26c95bf77435811201db7a"
@@ -1598,7 +1588,7 @@ dependencies = [
  "hyper-util",
  "indexmap",
  "ipnet",
- "metrics 0.25.1",
+ "metrics",
  "metrics-util",
  "quanta",
  "rustls",
@@ -1616,7 +1606,7 @@ dependencies = [
  "crossbeam-utils",
  "hashbrown 0.17.2",
  "loom",
- "metrics 0.25.1",
+ "metrics",
  "quanta",
  "rand 0.10.4",
  "rand_xoshiro",

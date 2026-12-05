@@ -89,7 +89,7 @@ optional = true
 [dependencies]
 tower = { version = "0.5.3", features = ["util"], default-features = false }
 sentry-core = { version = "0.49.6", optional = true, default-features = false }
-metrics = { version = "0.24.6", optional = true, default-features = false }
+metrics = { version = "0.25.1", optional = true, default-features = false }
 opentelemetry = { version = "0.33.1", optional = true, default-features = false, features = [
   "metrics",
 ] }
