@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+- chore: add autofile to projects using apalis list ([#831](https://github.com/apalis-dev/apalis/pull/831))
+
 ## [1.3.0](https://github.com/apalis-dev/apalis/releases/tag/v1.3.0)
 
 - *ci(deps)*: bump sentry, uuid, rand and anyhow ([#828](https://github.com/apalis-dev/apalis/pull/828))
