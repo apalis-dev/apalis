@@ -91,11 +91,11 @@ const DAG_FLOW_CURRENT_NODE_KEY: &str = "apalis_workflow.graph.current_node";
 
 const DAG_FLOW_COMPLETED_NODES_KEY: &str = "apalis_workflow.graph.completed_nodes";
 
-const DAG_FLOW_NODE_TASK_IDS_KEY: &str = "apalis_workflow.graph.node_task_ids";
+pub(crate) const DAG_FLOW_NODE_TASK_IDS_KEY: &str = "apalis_workflow.graph.node_task_ids";
 
-const DAG_FLOW_CURRENT_POSITION_KEY: &str = "apalis_workflow.graph.current_position";
+pub(crate) const DAG_FLOW_CURRENT_POSITION_KEY: &str = "apalis_workflow.graph.current_position";
 
-const DAG_FLOW_IS_INITIAL_KEY: &str = "apalis_workflow.graph.is_initial";
+pub(crate) const DAG_FLOW_IS_INITIAL_KEY: &str = "apalis_workflow.graph.is_initial";
 
 const DAG_FLOW_ROOT_TASK_ID_KEY: &str = "apalis_workflow.graph.root_task_id";
 
