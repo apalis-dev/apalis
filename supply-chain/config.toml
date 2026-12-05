@@ -18,11 +18,11 @@ version = "0.5.4"
 criteria = "safe-to-deploy"
 
 [[exemptions.actix-http]]
-version = "3.22.1"
+version = "3.22.3"
 criteria = "safe-to-deploy"
 
 [[exemptions.actix-router]]
-version = "0.5.5"
+version = "0.5.6"
 criteria = "safe-to-deploy"
 
 [[exemptions.actix-rt]]
@@ -42,7 +42,7 @@ version = "3.0.2"
 criteria = "safe-to-deploy"
 
 [[exemptions.actix-web]]
-version = "4.20.0"
+version = "4.21.0"
 criteria = "safe-to-deploy"
 
 [[exemptions.addr2line]]
@@ -58,7 +58,7 @@ version = "1.1.5"
 criteria = "safe-to-deploy"
 
 [[exemptions.android_system_properties]]
-version = "0.1.6"
+version = "0.1.7"
 criteria = "safe-to-deploy"
 
 [[exemptions.anyhow]]
@@ -138,7 +138,7 @@ version = "3.20.4"
 criteria = "safe-to-deploy"
 
 [[exemptions.byteorder]]
-version = "1.5.0"
+version = "1.5.1"
 criteria = "safe-to-deploy"
 
 [[exemptions.bytes]]
@@ -150,7 +150,7 @@ version = "1.6.1"
 criteria = "safe-to-deploy"
 
 [[exemptions.cc]]
-version = "1.12.0"
+version = "1.13.0"
 criteria = "safe-to-deploy"
 
 [[exemptions.cfg-if]]
@@ -266,7 +266,7 @@ version = "4.0.4"
 criteria = "safe-to-deploy"
 
 [[exemptions.find-msvc-tools]]
-version = "0.1.16"
+version = "0.1.17"
 criteria = "safe-to-deploy"
 
 [[exemptions.findshlibs]]
@@ -346,7 +346,7 @@ version = "0.3.34"
 criteria = "safe-to-deploy"
 
 [[exemptions.generator]]
-version = "0.8.12"
+version = "0.8.13"
 criteria = "safe-to-deploy"
 
 [[exemptions.getrandom]]
@@ -402,7 +402,7 @@ version = "0.2.12"
 criteria = "safe-to-deploy"
 
 [[exemptions.http]]
-version = "1.5.0"
+version = "1.6.0"
 criteria = "safe-to-deploy"
 
 [[exemptions.http-body]]
@@ -474,7 +474,7 @@ version = "1.2.2"
 criteria = "safe-to-deploy"
 
 [[exemptions.impl-more]]
-version = "0.3.10"
+version = "0.3.11"
 criteria = "safe-to-deploy"
 
 [[exemptions.indexmap]]
@@ -482,7 +482,7 @@ version = "2.14.2"
 criteria = "safe-to-deploy"
 
 [[exemptions.ipnet]]
-version = "2.12.2"
+version = "2.12.3"
 criteria = "safe-to-deploy"
 
 [[exemptions.itoa]]
@@ -730,7 +730,7 @@ version = "1.2.0"
 criteria = "safe-to-deploy"
 
 [[exemptions.pin-project-lite]]
-version = "0.2.18"
+version = "0.2.19"
 criteria = "safe-to-deploy"
 
 [[exemptions.pkg-config]]
@@ -858,7 +858,7 @@ version = "1.1.6"
 criteria = "safe-to-deploy"
 
 [[exemptions.rustls]]
-version = "0.23.46"
+version = "0.23.48"
 criteria = "safe-to-deploy"
 
 [[exemptions.rustls-native-certs]]
