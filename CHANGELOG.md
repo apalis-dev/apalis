@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [1.4.0](https://github.com/apalis-dev/apalis/releases/tag/v1.4.0)
+
 - *deps(deps)*: bump metrics-exporter-prometheus from 0.18.3 to 0.19.0 ([#835](https://github.com/apalis-dev/apalis/pull/835))
 - fix(workflow): a graph task whose metadata cannot be read now reports the real `GraphFlowContextError` instead of restarting as an entry task and failing with `DuplicateEntry` ([#830](https://github.com/apalis-dev/apalis/pull/830))
 
