@@ -28,9 +28,15 @@ pub struct WaitForStream<O> {
 
 impl<O> WaitForStream<O> {
     pub(super) fn new(task_ids: impl IntoIterator<Item = TaskId>, store: Arc<ResultStore>) -> Self {
+        // Completion is tracked per distinct task ID.
+        let mut seen = HashSet::new();
+        let task_ids = task_ids
+            .into_iter()
+            .filter(|id| seen.insert(id.clone()))
+            .collect();
         let id = store.next_id.fetch_add(1, Ordering::Relaxed);
         Self {
-            task_ids: task_ids.into_iter().collect(),
+            task_ids,
             completed: HashSet::new(),
             store,
             id,
@@ -81,5 +87,48 @@ where
         }
         this.store.register_waker(this.id, cx.waker());
         Poll::Pending
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use std::task::Waker;
+
+    use apalis_core::task::status::Status;
+    use futures_util::StreamExt;
+    use serde_json::json;
+
+    use super::*;
+
+    #[test]
+    fn duplicate_ids_end_the_stream_after_all_distinct_results() {
+        let store = Arc::new(ResultStore::default());
+        let first = TaskId::from_int(1);
+        let second = TaskId::from_int(2);
+        let mut stream = WaitForStream::<u32>::new(
+            [first.clone(), first.clone(), second.clone(), first.clone()],
+            Arc::clone(&store),
+        );
+        let mut cx = Context::from_waker(Waker::noop());
+
+        for (task_id, value) in [(first, 10), (second, 20)] {
+            assert!(stream.poll_next_unpin(&mut cx).is_pending());
+            store.insert(
+                task_id.clone(),
+                TaskResult {
+                    task_id: task_id.clone(),
+                    attempt: 1,
+                    status: Status::Done,
+                    result: Ok(json!(value)),
+                },
+            );
+            let Poll::Ready(Some(Ok(result))) = stream.poll_next_unpin(&mut cx) else {
+                panic!("expected the newly completed task result");
+            };
+            assert_eq!(result.task_id(), &task_id);
+            assert_eq!(result.take(), Ok(value));
+        }
+
+        assert!(matches!(stream.poll_next_unpin(&mut cx), Poll::Ready(None)));
     }
 }
