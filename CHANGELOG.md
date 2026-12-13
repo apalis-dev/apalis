@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+- chore: add autofile to projects using apalis list ([#831](https://github.com/apalis-dev/apalis/pull/831))
+
 ## [1.4.0](https://github.com/apalis-dev/apalis/releases/tag/v1.4.0)
 
 - *deps(deps)*: bump metrics-exporter-prometheus from 0.18.3 to 0.19.0 ([#835](https://github.com/apalis-dev/apalis/pull/835))
