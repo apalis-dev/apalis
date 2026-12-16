@@ -1,3 +1,4 @@
+#![allow(missing_docs)]
 use std::{collections::BTreeMap, error::Error, panic::catch_unwind};
 
 use apalis_codec::json::JsonCodec;
