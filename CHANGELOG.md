@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+- fix(workflow): sequential tasks with malformed or unknown step indices now fail with a task error; tasks without a step index still start at the first step.
+
 ## [1.4.0](https://github.com/apalis-dev/apalis/releases/tag/v1.4.0)
 
 - *deps(deps)*: bump metrics-exporter-prometheus from 0.18.3 to 0.19.0 ([#835](https://github.com/apalis-dev/apalis/pull/835))
