@@ -3,7 +3,10 @@ use apalis_core::{
     error::BoxDynError,
     task::{Task, builder::TaskBuilder, metadata::Metadata, task_id::GenerateId},
 };
-use futures_util::{FutureExt, Sink, SinkExt, future::BoxFuture};
+use futures_util::{
+    FutureExt, Sink, SinkExt,
+    future::{BoxFuture, err},
+};
 use serde::Serialize;
 use serde_json::to_value;
 use std::{
@@ -16,7 +19,7 @@ use tower::Service;
 use crate::{
     SteppedService,
     sequential::{
-        context::{StepContext, WorkflowContext},
+        context::{StepContext, WorkflowContext, WorkflowContextError},
         router::{GoTo, StepResponse},
     },
 };
@@ -93,16 +96,19 @@ where
             self.not_ready.is_empty(),
             "Workflow must wait for all services to be ready. Did you forget to call poll_ready()?"
         );
-        let meta = WorkflowContext::extract(req.metadata()).unwrap_or_default();
-        let idx = meta.step_index;
+        let idx = match WorkflowContext::extract(req.metadata()) {
+            Ok(context) => context.step_index,
+            Err(WorkflowContextError::MissingKey) => 0,
+            Err(error) => return err(error.into()).boxed(),
+        };
 
-        let has_next = self.services.contains_key(&(idx + 1));
+        let has_next = idx
+            .checked_add(1)
+            .is_some_and(|next| self.services.contains_key(&next));
+        let Some(svc) = self.services.get_mut(&idx) else {
+            return err(WorkflowContextError::UnknownStep(idx).into()).boxed();
+        };
         let step_ctx: StepContext<B> = StepContext::new(self.backend.clone(), idx, has_next);
-
-        let svc = self
-            .services
-            .get_mut(&idx)
-            .expect("Attempted to run a step that doesn't exist");
 
         req.inject_data(step_ctx);
 
