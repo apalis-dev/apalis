@@ -4,6 +4,7 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+- *deps(deps)*: bump rand from 0.10.4 to 0.10.5 ([#845](https://github.com/apalis-dev/apalis/pull/845))
 - fix(workflow): sequential tasks with malformed or unknown step indices now fail with a task error; tasks without a step index still start at the first step.
 
 ## [1.4.0](https://github.com/apalis-dev/apalis/releases/tag/v1.4.0)
