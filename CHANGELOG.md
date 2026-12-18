@@ -4,6 +4,7 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+- *deps(deps)*: bump serde from 1.0.229 to 1.0.230 ([#846](https://github.com/apalis-dev/apalis/pull/846))
 - fix(workflow): sequential tasks with malformed or unknown step indices now fail with a task error; tasks without a step index still start at the first step.
 
 ## [1.4.0](https://github.com/apalis-dev/apalis/releases/tag/v1.4.0)
