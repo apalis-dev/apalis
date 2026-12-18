@@ -4,6 +4,7 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+- *deps(deps)*: bump tracing-subscriber from 0.3.23 to 0.3.24 ([#847](https://github.com/apalis-dev/apalis/pull/847))
 - fix(workflow): sequential tasks with malformed or unknown step indices now fail with a task error; tasks without a step index still start at the first step.
 
 ## [1.4.0](https://github.com/apalis-dev/apalis/releases/tag/v1.4.0)
