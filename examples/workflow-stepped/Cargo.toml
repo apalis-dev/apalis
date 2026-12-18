@@ -12,7 +12,7 @@ apalis = { path = "../../apalis", features = ["limit", "catch-panic", "retry", "
 apalis-workflow = { path = "../../apalis-workflow" }
 apalis-codec = { path = "../../utils/apalis-codec" }
 serde = { version = "1", features = ["derive"] }
-tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+tracing-subscriber = { version = "0.3.24", features = ["env-filter"] }
 serde_json = "1"
 
 [dependencies.tracing]

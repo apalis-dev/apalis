@@ -105,14 +105,14 @@ ulid = { version = "3.0.0", optional = true }
 
 [dependencies.tracing]
 default-features = false
-version = "0.1.44"
+version = "0.1.45"
 optional = true
 
 [dev-dependencies]
 apalis-core = { path = "../apalis-core", version = "1.4.0" }
 serde = "1"
 tokio = { version = "1", features = ["full"] }
-tracing-subscriber = { version = "0.3.23", default-features = false, features = [
+tracing-subscriber = { version = "0.3.24", default-features = false, features = [
   "std",
 ] }
 opentelemetry = { version = "0.33.1", default-features = false, features = [

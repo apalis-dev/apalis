@@ -15,7 +15,7 @@ tokio = { version = "1", features = ["full"] }
 futures-timer = "3"
 rstest = "0.29.1"
 futures = "0.3"
-tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+tracing-subscriber = { version = "0.3.24", features = ["env-filter"] }
 
 [dependencies.tracing]
 default-features = false

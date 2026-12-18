@@ -39,10 +39,10 @@ futures-sink = { version = "0.3.34", default-features = false }
 thiserror = "2.0.21"
 
 dashmap = "6.2.1"
-tracing = { version = "0.1.44", default-features = false, optional = true }
+tracing = { version = "0.1.45", default-features = false, optional = true }
 
 [dev-dependencies]
-tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread", "sync"] }
+tokio = { version = "1.54.2", features = ["macros", "rt-multi-thread", "sync"] }
 apalis-file-storage = { path = "../utils/apalis-file-storage" }
 
 [lints]

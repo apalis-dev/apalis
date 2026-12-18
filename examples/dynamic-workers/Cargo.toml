@@ -11,7 +11,7 @@ anyhow = "1"
 apalis = { path = "../../apalis" }
 serde = "1"
 tokio = { version = "1", features = ["full"] }
-tracing-subscriber = { version = "0.3.23", features = ["env-filter", "json"] }
+tracing-subscriber = { version = "0.3.24", features = ["env-filter", "json"] }
 email-service = { path = "../email-service" }
 futures = "0.3"
 apalis-file-storage = { path = "../../utils/apalis-file-storage" }

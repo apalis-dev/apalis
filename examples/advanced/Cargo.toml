@@ -15,7 +15,7 @@ apalis = { path = "../../apalis", features = [
     "task-context"
 ] }
 serde = "1"
-tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+tracing-subscriber = { version = "0.3.24", features = ["env-filter"] }
 email-service = { path = "../email-service" }
 
 
