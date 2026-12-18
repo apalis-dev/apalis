@@ -4,6 +4,7 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+- fix(core)!: ensure poll stategies poll correctly. drops `on_poll` ([#843](https://github.com/apalis-dev/apalis/pull/843))
 - fix(workflow): sequential tasks with malformed or unknown step indices now fail with a task error; tasks without a step index still start at the first step.
 
 ## [1.4.0](https://github.com/apalis-dev/apalis/releases/tag/v1.4.0)

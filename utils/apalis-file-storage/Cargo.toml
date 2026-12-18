@@ -15,7 +15,7 @@ categories = ["database", "filesystem", "asynchronous", "data-structures"]
 [lib]
 
 [dependencies]
-serde = { version = "1.0.229", features = ["derive"] }
+serde = { version = "1.0.230", features = ["derive"] }
 apalis-core = { path = "../../apalis-core", version = "1.4.0", default-features = false, features = [
     "sleep",
     "serde",
@@ -41,7 +41,7 @@ thiserror = "2"
 fd-lock = "4.0.4"
 
 [dev-dependencies]
-tokio = { version = "1.54.1", features = ["full"] }
+tokio = { version = "1.54.2", features = ["full"] }
 apalis-workflow = { path = "../../apalis-workflow" }
 
 [lints]

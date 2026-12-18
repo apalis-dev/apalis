@@ -10,7 +10,7 @@ publish = false
 anyhow = "1"
 apalis = { path = "../../apalis", features = ["retry", "limit"] }
 serde = "1"
-tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+tracing-subscriber = { version = "0.3.24", features = ["env-filter"] }
 
 tokio = { version = "1", features = ["full"] }
 email-service = { path = "../email-service" }

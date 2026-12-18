@@ -1,0 +1,26 @@
+[package]
+name = "polling-strategy"
+version = "0.1.0"
+license = "MIT"
+rust-version.workspace = true
+edition.workspace = true
+repository.workspace = true
+
+[dependencies]
+apalis = { path = "../../apalis", features = ["tracing"] }
+apalis-core = { path = "../../apalis-core" }
+apalis-codec = { path = "../../utils/apalis-codec", features = ["json"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+futures-timer = "3"
+rstest = "0.29.1"
+futures = "0.3"
+tracing-subscriber = { version = "0.3.24", features = ["env-filter"] }
+
+[dependencies.tracing]
+default-features = false
+version = "0.1"
+features = ["attributes"]
+
+[lints]
+workspace = true
