@@ -4,6 +4,7 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+- *deps(deps)*: bump tokio from 1.54.2 to 1.55.0 ([#852](https://github.com/apalis-dev/apalis/pull/852))
 ## [1.5.0](https://github.com/apalis-dev/apalis/releases/tag/v1.5.0)
 
 - fix(core)!: ensure poll stategies poll correctly. drops `on_poll` ([#843](https://github.com/apalis-dev/apalis/pull/843))
