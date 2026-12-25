@@ -47,6 +47,8 @@ pub trait WaitForCompletion<Output>: Backend {
     type ResultStream: Stream<Item = Result<TaskResult<Output>, Self::Error>> + Send + 'static;
 
     /// Wait for multiple tasks to complete, yielding results as they become available
+    ///
+    /// Callers must ensure task IDs are unique, deduplicating them if needed.
     fn wait_for(&mut self, task_ids: impl IntoIterator<Item = TaskId>) -> Self::ResultStream;
 
     /// Wait for a single task to complete, yielding its result
