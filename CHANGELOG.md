@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+- chore: add autofile to projects using apalis list ([#831](https://github.com/apalis-dev/apalis/pull/831))
+
 ## [1.5.0](https://github.com/apalis-dev/apalis/releases/tag/v1.5.0)
 
 - fix(core)!: ensure poll stategies poll correctly. drops `on_poll` ([#843](https://github.com/apalis-dev/apalis/pull/843))

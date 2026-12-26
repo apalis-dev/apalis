@@ -217,6 +217,7 @@ With the [web UI](https://github.com/apalis-dev/apalis-board), you can manage yo
 - [Hatsu](https://github.com/importantimport/hatsu): Self-hosted and fully-automated ActivityPub bridge for static sites.
 - [Stamon](https://github.com/krivahtoo/stamon): A lightweight self-hosted status monitoring tool
 - [Gq](https://github.com/jorgehermo9/gq): open-source filtering tool for JSON and YAML files
+- [Autofile](https://github.com/joekhoobyar/autofile): A self-hosted document management application that turns your documents into indexed and searchable archives.
 
 ## External examples
 
