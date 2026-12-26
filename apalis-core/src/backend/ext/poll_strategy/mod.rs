@@ -44,10 +44,6 @@ pub trait PollStrategy {
     /// If this returns `Poll::Pending`, the implementation **must** arrange
     /// for `cx.waker()` to be woken when it becomes ready to poll again.
     fn poll_drive(&mut self, cx: &mut Context<'_>, snapshot: &PollSnapshot) -> Poll<Option<()>>;
-
-    /// Signifies a poll was made
-    #[allow(unused_variables)]
-    fn on_poll(&mut self, snapshot: &PollSnapshot) {}
 }
 
 /// Snapshot of the current polling state.

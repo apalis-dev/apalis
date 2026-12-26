@@ -67,6 +67,10 @@ pub enum WorkflowContextError {
     /// Duplicate entry
     #[error("Duplicate entry: {0}")]
     DuplicateEntry(#[from] MetadataError),
+
+    /// No step is registered at the requested index.
+    #[error("Workflow step {0} does not exist")]
+    UnknownStep(usize),
 }
 
 const WORKFLOW_CONTEXT_KEY: &str = "apalis_workflow.context.step_index";

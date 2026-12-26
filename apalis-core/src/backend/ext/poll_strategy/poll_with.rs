@@ -60,18 +60,18 @@ where
     ) -> Poll<Option<Result<Self::Task, Self::Error>>> {
         let snapshot = self.poll_metrics.snapshot();
 
-        let _ = self.strategy.poll_drive(cx, &snapshot);
+        if self.strategy.poll_drive(cx, &snapshot).is_pending() {
+            trace!("Poll strategies not ready, continue polling from a previous wake up");
+        }
 
         match self.backend.poll_next(cx, worker) {
             Poll::Ready(task) => {
                 self.poll_metrics.on_ready();
-                self.strategy.on_poll(&self.poll_metrics.snapshot());
                 Poll::Ready(task)
             }
 
             Poll::Pending => {
                 self.poll_metrics.on_pending();
-                self.strategy.on_poll(&self.poll_metrics.snapshot());
                 Poll::Pending
             }
         }

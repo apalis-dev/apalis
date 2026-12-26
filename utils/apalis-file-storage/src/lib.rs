@@ -91,7 +91,7 @@ enum PendingChange {
 ///
 /// Creates a temporary JSON storage backend
 /// ```rust
-/// # use apalis_file_storage::JsonStorage;;
+/// # use apalis_file_storage::JsonStorage;
 /// # pub fn setup_json_storage() -> JsonStorage<u32> {
 /// let mut backend: JsonStorage<u32> = JsonStorage::new_temp().unwrap();
 /// # backend
@@ -100,7 +100,7 @@ enum PendingChange {
 #[doc = features_table! {
     setup = r#"
         # {
-        #   use apalis_file_storage::JsonStorage;;
+        #   use apalis_file_storage::JsonStorage;
         #   let mut backend: JsonStorage<u32> = JsonStorage::new_temp().unwrap();
         #   backend
         # };

@@ -1,6 +1,6 @@
 [package]
 name = "prometheus-example"
-version = "1.4.0"
+version = "1.5.0"
 edition = "2018"
 license = "MIT"
 publish = false
@@ -9,8 +9,8 @@ publish = false
 anyhow = "1"
 axum = "0.8.9"
 tokio = { version = "1.54", features = ["full"] }
-tracing = "0.1.44"
-tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+tracing = "0.1.45"
+tracing-subscriber = { version = "0.3.24", features = ["env-filter"] }
 serde = { version = "1.0", features = ["derive"] }
 apalis = { path = "../../apalis", features = ["prometheus"] }
 apalis-core = { path = "../../apalis-core", features = ["serde"] }

@@ -4,8 +4,10 @@ use crate::backend::future::BoxSyncFuture;
 
 /// Current lifecycle state of a `Persistence` loop.
 #[non_exhaustive]
+#[derive(Default)]
 pub enum State<Task, Error> {
     /// The persistence layer has not yet been initialized.
+    #[default]
     NotBootstrapped,
 
     /// The persistence layer is initialized and ready to perform work.

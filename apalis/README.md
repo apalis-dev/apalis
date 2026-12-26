@@ -146,7 +146,7 @@ async fn main() {
 use apalis::prelude::*;
 use apalis_workflow::*;
 use std::time::Duration;
-use apalis_file_storage::JsonStorage;;
+use apalis_file_storage::JsonStorage;
 
 #[tokio::main]
 async fn main() {

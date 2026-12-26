@@ -1,6 +1,6 @@
 [package]
 name = "unmonitored-worker"
-version = "1.4.0"
+version = "1.5.0"
 license = "MIT"
 publish = false
 edition.workspace = true
@@ -10,7 +10,7 @@ repository.workspace = true
 tokio = { version = "1", features = ["full"] }
 apalis = { path = "../../apalis", features = ["limit", "catch-panic"] }
 serde = { version = "1", features = ["derive"] }
-tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+tracing-subscriber = { version = "0.3.24", features = ["env-filter"] }
 tower = "0.5"
 
 

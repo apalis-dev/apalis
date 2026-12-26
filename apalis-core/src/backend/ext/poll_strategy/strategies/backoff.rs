@@ -1,4 +1,5 @@
 use std::{
+    pin::Pin,
     task::{Context, Poll},
     time::Duration,
 };
@@ -40,29 +41,36 @@ impl BackoffStrategy {
             delay: None,
         }
     }
+
+    fn calculate_next(&mut self, idle: bool) -> Duration {
+        self.current_delay = if idle {
+            self.backoff_config
+                .next_delay(self.default_delay, self.current_delay, true)
+        } else {
+            self.default_delay
+        };
+        self.current_delay
+    }
 }
 
 impl PollStrategy for BackoffStrategy {
-    fn poll_drive(&mut self, cx: &mut Context<'_>, _: &PollSnapshot) -> Poll<Option<()>> {
+    fn poll_drive(&mut self, cx: &mut Context<'_>, snapshot: &PollSnapshot) -> Poll<Option<()>> {
         let delay = self
             .delay
             .get_or_insert_with(|| Delay::new(self.current_delay));
         match delay.poll_unpin(cx) {
             Poll::Pending => Poll::Pending,
             Poll::Ready(_) => {
-                self.delay = None;
+                let mut next = Delay::new(self.calculate_next(snapshot.is_idle()));
+                if Pin::new(&mut next).poll(cx).is_ready() {
+                    cx.waker().wake_by_ref();
+                    self.delay = None;
+                    return Poll::Ready(None);
+                }
+                self.delay = Some(next);
                 Poll::Ready(Some(()))
             }
         }
-    }
-
-    fn on_poll(&mut self, ctx: &PollSnapshot) {
-        self.current_delay = if ctx.is_idle() {
-            self.backoff_config
-                .next_delay(self.default_delay, self.current_delay, true)
-        } else {
-            self.default_delay
-        };
     }
 }
 

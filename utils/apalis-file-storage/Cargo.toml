@@ -1,6 +1,6 @@
 [package]
 name = "apalis-file-storage"
-version = "1.4.0"
+version = "1.5.0"
 rust-version.workspace = true
 edition.workspace = true
 repository.workspace = true
@@ -15,8 +15,8 @@ categories = ["database", "filesystem", "asynchronous", "data-structures"]
 [lib]
 
 [dependencies]
-serde = { version = "1.0.229", features = ["derive"] }
-apalis-core = { path = "../../apalis-core", version = "1.4.0", default-features = false, features = [
+serde = { version = "1.0.230", features = ["derive"] }
+apalis-core = { path = "../../apalis-core", version = "1.5.0", default-features = false, features = [
     "sleep",
     "serde",
 ] }
@@ -33,7 +33,7 @@ futures-util = { version = "0.3.34", features = [
     "std",
 ], default-features = false }
 futures-core = { version = "0.3.34", default-features = false }
-apalis-codec = { path = "../apalis-codec", version = "1.4.0", default-features = false, features = [
+apalis-codec = { path = "../apalis-codec", version = "1.5.0", default-features = false, features = [
     "json",
 ] }
 tempfile = "3.27.0"
@@ -41,7 +41,7 @@ thiserror = "2"
 fd-lock = "4.0.4"
 
 [dev-dependencies]
-tokio = { version = "1.54.1", features = ["full"] }
+tokio = { version = "1.54.2", features = ["full"] }
 apalis-workflow = { path = "../../apalis-workflow" }
 
 [lints]

@@ -1,6 +1,6 @@
 [package]
 name = "advanced-example"
-version = "1.4.0"
+version = "1.5.0"
 authors = ["Njuguna Mureithi <mureithinjuguna@gmail.com>"]
 edition = "2024"
 license = "MIT OR Apache-2.0"
@@ -15,7 +15,7 @@ apalis = { path = "../../apalis", features = [
     "task-context"
 ] }
 serde = "1"
-tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+tracing-subscriber = { version = "0.3.24", features = ["env-filter"] }
 email-service = { path = "../email-service" }
 
 
