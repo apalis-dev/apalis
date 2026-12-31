@@ -25,22 +25,6 @@ pub enum TaskEvent<Res> {
     /// is encoded in [`TaskResult`].
     Complete(TaskResult<Res>),
 
-    /// Completes the particular claim represented by `claim_token`.
-    CompleteClaimed {
-        /// The outcome of this execution.
-        result: TaskResult<Res>,
-        /// The backend-generated claim identity.
-        claim_token: ClaimToken,
-    },
-
-    /// Requests a lock transition for a particular existing claim.
-    LockClaimed {
-        /// The identifier of the task being locked.
-        task_id: TaskId,
-        /// The backend-generated claim identity.
-        claim_token: ClaimToken,
-    },
-
     /// Requests that a lock has been acquired on the given
     /// task, preventing other workers from picking it up concurrently.
     Lock {
@@ -66,5 +50,23 @@ pub enum TaskEvent<Res> {
     Cancel {
         /// The identifier of the task being cancelled.
         task_id: TaskId,
+    },
+
+    // Keep new variants after the existing ones so ordinal-based Serde
+    // formats preserve the original variant indices.
+    /// Completes the particular claim represented by `claim_token`.
+    CompleteClaimed {
+        /// The outcome of this execution.
+        result: TaskResult<Res>,
+        /// The backend-generated claim identity.
+        claim_token: ClaimToken,
+    },
+
+    /// Requests a lock transition for a particular existing claim.
+    LockClaimed {
+        /// The identifier of the task being locked.
+        task_id: TaskId,
+        /// The backend-generated claim identity.
+        claim_token: ClaimToken,
     },
 }
