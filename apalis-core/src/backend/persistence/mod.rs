@@ -11,7 +11,11 @@ use futures_channel::mpsc::{self, Receiver};
 use futures_timer::Delay;
 use futures_util::FutureExt;
 
-pub use crate::backend::persistence::{event::TaskEvent, service::TaskPersistLayer, state::State};
+pub use crate::backend::persistence::{
+    event::{ClaimToken, TaskEvent},
+    service::TaskPersistLayer,
+    state::State,
+};
 use crate::{backend::future::BoxSyncFuture, task::Task, worker::context::WorkerContext};
 
 mod event;
