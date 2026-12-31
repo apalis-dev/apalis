@@ -6,7 +6,11 @@ use futures_util::{FutureExt, SinkExt};
 use tower_service::Service;
 
 use crate::{
-    backend::{TaskResult, codec::Codec, persistence::event::TaskEvent},
+    backend::{
+        TaskResult,
+        codec::Codec,
+        persistence::event::{ClaimToken, TaskEvent},
+    },
     error::BoxDynError,
     task::Task,
 };
@@ -122,6 +126,7 @@ where
     fn call(&mut self, req: Task<Args>) -> Self::Future {
         let mut sender = self.sender.clone();
         let ctx = req.ctx().clone();
+        let claim_token = ctx.data().get::<ClaimToken>().cloned();
         let fut = self.inner.call(req);
         let codec = self.codec.clone();
         let should_ack = self.should_ack;
@@ -130,8 +135,14 @@ where
             let task_id = ctx.task_id().unwrap().clone();
             if should_lock {
                 sender
-                    .send(TaskEvent::Lock {
-                        task_id: task_id.clone(),
+                    .send(match claim_token.clone() {
+                        Some(claim_token) => TaskEvent::LockClaimed {
+                            task_id: task_id.clone(),
+                            claim_token,
+                        },
+                        None => TaskEvent::Lock {
+                            task_id: task_id.clone(),
+                        },
                     })
                     .await?;
             }
@@ -144,17 +155,91 @@ where
                     .map_err(|e| e.to_string())
                     .and_then(|res| codec.encode(res).map_err(|e| e.to_string()));
                 let attempt = ctx.attempt();
+                let result = TaskResult {
+                    task_id,
+                    attempt,
+                    result,
+                    status,
+                };
                 sender
-                    .send(TaskEvent::Complete(TaskResult {
-                        task_id,
-                        attempt,
-                        result,
-                        status,
-                    }))
+                    .send(match claim_token {
+                        Some(claim_token) => TaskEvent::CompleteClaimed {
+                            result,
+                            claim_token,
+                        },
+                        None => TaskEvent::Complete(result),
+                    })
                     .await?;
             }
             res
         }
         .boxed()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::task::{builder::TaskBuilder, task_id::TaskId};
+    use futures_channel::mpsc;
+    use futures_util::StreamExt;
+    use std::convert::Infallible;
+    use tower::{Layer, ServiceExt, service_fn};
+
+    #[derive(Clone)]
+    struct Identity;
+    impl Codec<u32> for Identity {
+        type Error = Infallible;
+        type Compact = u32;
+        fn encode(&self, value: &u32) -> Result<u32, Infallible> {
+            Ok(*value)
+        }
+        fn decode(&self, value: &u32) -> Result<u32, Infallible> {
+            Ok(*value)
+        }
+    }
+
+    #[tokio::test]
+    async fn claim_identity_is_carried_in_lock_and_result_events() {
+        let (tx, mut rx) = mpsc::channel(4);
+        let layer = TaskPersistLayer::new(tx, Identity)
+            .lock_tasks(true)
+            .persist_results(true);
+        let service = layer.layer(service_fn(|task: Task<u32>| async move {
+            Ok::<_, Infallible>(task.args)
+        }));
+        let task_id = TaskId::from_string("same-task");
+        for token in [Some("first"), Some("second"), None] {
+            let mut builder = TaskBuilder::new(42u32).task_id(task_id.clone());
+            if let Some(token) = token {
+                builder = builder.data(ClaimToken(token.into()));
+            }
+            assert_eq!(service.clone().oneshot(builder.build()).await.unwrap(), 42);
+            let lock = rx.next().await.unwrap();
+            let complete = rx.next().await.unwrap();
+            match (token, lock, complete) {
+                (
+                    Some(expected),
+                    TaskEvent::LockClaimed {
+                        task_id: lock_id,
+                        claim_token,
+                    },
+                    TaskEvent::CompleteClaimed {
+                        result,
+                        claim_token: ack_token,
+                    },
+                ) => {
+                    assert_eq!(lock_id, task_id);
+                    assert_eq!(result.task_id, task_id);
+                    assert_eq!(claim_token.0, expected);
+                    assert_eq!(ack_token, claim_token);
+                }
+                (None, TaskEvent::Lock { task_id: lock_id }, TaskEvent::Complete(result)) => {
+                    assert_eq!(lock_id, task_id);
+                    assert_eq!(result.task_id, task_id);
+                }
+                _ => panic!("unexpected persistence events"),
+            }
+        }
     }
 }

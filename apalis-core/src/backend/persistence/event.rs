@@ -1,5 +1,14 @@
 use crate::{backend::TaskResult, task::task_id::TaskId};
 
+/// An opaque, backend-generated identity for a single task claim.
+///
+/// Durable backends can attach this to the task's execution extensions. The
+/// persistence layer captures it before executing user code so a delayed event
+/// cannot accidentally refer to a later claim of the same task.
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+pub struct ClaimToken(pub String);
+
 /// A message representing a state transition or event for a task within
 /// the task processing system.
 ///
@@ -41,5 +50,23 @@ pub enum TaskEvent<Res> {
     Cancel {
         /// The identifier of the task being cancelled.
         task_id: TaskId,
+    },
+
+    // Keep new variants after the existing ones so ordinal-based Serde
+    // formats preserve the original variant indices.
+    /// Completes the particular claim represented by `claim_token`.
+    CompleteClaimed {
+        /// The outcome of this execution.
+        result: TaskResult<Res>,
+        /// The backend-generated claim identity.
+        claim_token: ClaimToken,
+    },
+
+    /// Requests a lock transition for a particular existing claim.
+    LockClaimed {
+        /// The identifier of the task being locked.
+        task_id: TaskId,
+        /// The backend-generated claim identity.
+        claim_token: ClaimToken,
     },
 }
