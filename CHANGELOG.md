@@ -4,6 +4,7 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+- *deps(deps)*: bump thiserror from 2.0.21 to 2.0.27 ([#855](https://github.com/apalis-dev/apalis/pull/855))
 ## [1.5.0](https://github.com/apalis-dev/apalis/releases/tag/v1.5.0)
 
 - fix(core)!: ensure poll stategies poll correctly. drops `on_poll` ([#843](https://github.com/apalis-dev/apalis/pull/843))
