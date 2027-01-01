@@ -4,6 +4,7 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+- *deps(deps)*: bump uuid from 1.29.3 to 1.30.0 ([#854](https://github.com/apalis-dev/apalis/pull/854))
 ## [1.5.0](https://github.com/apalis-dev/apalis/releases/tag/v1.5.0)
 
 - fix(core)!: ensure poll stategies poll correctly. drops `on_poll` ([#843](https://github.com/apalis-dev/apalis/pull/843))
